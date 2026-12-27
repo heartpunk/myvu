@@ -7,15 +7,23 @@
 Start with AYXG models of the observer and the observed system. Use UTEM to specialize the observer for a query and the known part of its evaluation context. Keep the residual initializer. Connect the remaining requests to the modeled system through the same interactions the original observer uses.
 
 ```mermaid
-flowchart TD
-    O["Observer AYXG model"] --> U["UTEM specialization"]
-    Q["Query and fixed context"] --> U
-    U --> R["Residual observer and initializer"]
-    R -->|requests| I["Modeled observation interface"]
-    I -->|responses or faults| R
-    I -->|accesses| S["Observed system AYXG model"]
-    S -->|state or effects at the observation point| I
-    R -->|observation outcome| C["Consumer"]
+flowchart LR
+    O["Observer AYXG"] --> U[UTEM]
+    Q[Query] --> U
+    U --> R[Specialized observer]
+    R <-->|Observation interface| S["Observed AYXG"]
+    R --> V[Borrowed view]
+```
+
+**GDB instance**
+
+```mermaid
+flowchart LR
+    O["GDB AYXG"] --> U[UTEM]
+    Q["cpu→pc"] --> U
+    U --> R[Specialized GDB]
+    R <-->|Memory and registers| S["Emulator AYXG"]
+    R --> V[Guest PC]
 ```
 
 The linked computation is the view. AYXG can execute it concretely or symbolically even when the observer itself only knows how to compute concrete answers. The interface in the diagram names the interactions to recover from the implementations. A caller supplying arbitrary responses would sever the connection to the observed system.
