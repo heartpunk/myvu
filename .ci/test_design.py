@@ -13,7 +13,7 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 class DesignTests(unittest.TestCase):
     def test_gdb_instantiates_the_construction(self):
-        charts = re.findall(r"^```mermaid\n(.*?)^```$", README, re.M | re.S)
+        charts = re.findall(r"^```mermaid\n(.*?)^```$", README, re.MULTILINE | re.DOTALL)
         self.assertEqual(len(charts), 2)
         construction, gdb = map(topology, charts)
         self.assertEqual(construction, sorted([
