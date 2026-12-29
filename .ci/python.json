@@ -1,0 +1,4 @@
+{
+  "sources": [".ci"],
+  "tests": [["-m", "unittest", "discover", "-s", ".ci", "-v"]]
+}

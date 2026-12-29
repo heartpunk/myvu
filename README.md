@@ -56,3 +56,12 @@ This repository currently records the design. The linked construction and its co
 ## License
 
 GNU General Public License version 3. See [LICENSE](LICENSE).
+
+## Checking the design
+
+Run `nix develop --command python3 -m unittest discover -s .ci -v` to check
+local inline file links and the two Mermaid flowcharts. The diagrams share
+role IDs so that the GDB instance can be checked against the construction
+even when the labels differ. The check covers the edge syntax used here and
+the direction of each connection. It does not render Mermaid, resolve the
+external UFDA revision, or verify the proposed computation.
