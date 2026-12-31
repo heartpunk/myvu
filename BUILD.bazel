@@ -1,0 +1,27 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "diagrams",
+    srcs = [".ci/diagrams.py"],
+    imports = [".ci"],
+)
+
+py_test(
+    name = "design_test",
+    srcs = glob(
+        [".ci/test*.py"],
+        allow_empty = False,
+    ),
+    args = [
+        "discover",
+        "-s",
+        ".ci",
+        "-v",
+    ],
+    data = [
+        "LICENSE",
+        "README.md",
+    ],
+    main_module = "unittest",
+    deps = [":diagrams"],
+)
