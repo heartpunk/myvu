@@ -2,3 +2,11 @@ __pycache__/
 .ruff_cache/
 ci-reports/
 ci-mutation-cache/
+
+# Local Bazel outputs and private diagnostics.
+/bazel-*
+/.ifrl-ci/
+bazel-remote-grpc.log
+execution_log.binpb.zst
+ifrl-profile.json.gz
+ifrl-bazel.*/
