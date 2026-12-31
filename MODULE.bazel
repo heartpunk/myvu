@@ -5,3 +5,15 @@ bazel_dep(name = "ayxg", version = "0.1.0")
 
 mathlib = use_extension("@ifrl//bazel/lean:repositories.bzl", "mathlib_module")
 use_repo(mathlib, "ifrl_mathlib")
+
+git_override(
+    module_name = "ifrl",
+    commit = "e976728d8d315092bd9ada34cb7f0c70639ba284",
+    remote = "https://github.com/heartpunk/ifrl.git",
+)
+
+git_override(
+    module_name = "ayxg",
+    commit = "7ccb93217f972c4c59b5929ded85b0312d9e4d87",
+    remote = "https://github.com/heartpunk/ayxg.git",
+)
