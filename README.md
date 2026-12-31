@@ -2,6 +2,21 @@
 
 **Design under review.** MYVU uses an existing observer to obtain an executable view of the system it observes. The first application is GDB inspecting an emulator. The construction depends on how the observer gets information from the system. It requires no debugger-specific interface.
 
+## Existing observations
+
+[Monitor](Myvu/Monitor.lean) captures the entry environment once and uses
+it at a matching exit. [Observation](Myvu/Observation.lean) reads a host
+through an AYXG symbolic view and proves agreement of the symbolic stop test
+with the monitor. [Gdb](Myvu/Gdb.lean) retains the Handoff.Gdb namespace.
+It relates typed captures to compatible states and composes explanations
+through the same intermediate state. The binding supplies the read operation.
+
+[The live GDB observer](python/myvu/gdb.py) evaluates queries on the stopped
+inferior. UFDA records the live and projected results separately in
+`experiments/observations/Handoff.md`. The live path uses OQQO on the
+resulting values. The model-to-model construction below requires the observer
+computation to obtain its inputs through the corresponding system state.
+
 ## What we want to construct
 
 Start with AYXG models of the observer and the observed system. Use UTEM to specialize the observer for a query and the known part of its evaluation context. Keep the residual initializer. Connect the remaining requests to the modeled system through the same interactions the original observer uses.

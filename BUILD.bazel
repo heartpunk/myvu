@@ -1,0 +1,92 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+lean_module(
+    name = "Myvu.Monitor",
+    src = "Myvu/Monitor.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.Monitor",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ayxg//Ayxg/QfAbv:SymbolicView", "@ayxg//Ayxg/LTS/QfAbv:Region"],
+)
+
+lean_module(
+    name = "Myvu.Observation",
+    src = "Myvu/Observation.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.Observation",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [":Myvu.Monitor", "@ayxg//Ayxg/LTS/QfAbv:SymbolicStep"],
+)
+
+lean_module(
+    name = "Myvu.RideauAyxg",
+    src = "Myvu/RideauAyxg.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.RideauAyxg",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ayxg//Ayxg:LTS"],
+)
+
+lean_module(
+    name = "Myvu.SoteriaBoundary",
+    src = "Myvu/SoteriaBoundary.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.SoteriaBoundary",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ayxg//Ayxg:LTS", ":Myvu.RideauAyxg"],
+)
+
+lean_module(
+    name = "Myvu.S2eConsistency",
+    src = "Myvu/S2eConsistency.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.S2eConsistency",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ayxg//Ayxg:LTS", "@ifrl_mathlib//Mathlib/Data/Set:Image", "@ifrl_mathlib//Mathlib/Order/GaloisConnection:Defs"],
+)
+
+lean_module(
+    name = "Myvu.DhyveDirector",
+    src = "Myvu/DhyveDirector.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.DhyveDirector",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ayxg//Ayxg:LTS"],
+)
+
+lean_module(
+    name = "Myvu.Gdb",
+    src = "Myvu/Gdb.lean",
+    options = {"weak.linter.concreteInstances": False},
+    module_name = "Myvu.Gdb",
+    package_name = "myvu",
+    external = True,
+    transitive_imports = True,
+    worker = True,
+    visibility = ["//visibility:public"],
+    deps = [":Myvu.RideauAyxg", ":Myvu.SoteriaBoundary", ":Myvu.S2eConsistency", ":Myvu.DhyveDirector", "@ifrl_mathlib//Mathlib/Data/Set:Image"],
+)
